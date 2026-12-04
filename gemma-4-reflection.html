@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I tried in Kaggle’s Gemma 4 competition · Jaysen Ma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p>Jaysen Ma</p>
+    <h1>What I tried in Kaggle’s Gemma 4 competition</h1>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <p>My coding agent scored <strong>0.17</strong> on the private leaderboard. It was a 979-team tie that stretched across the silver and bronze medal cutoffs.</p>
+
+    <p>I started with a baseline system prompt and watched Gemma try to fix Python bugs. I wanted it to do seven things more reliably.</p>
+    <ol>
+      <li>Read the issue closely enough to identify the exact behavior requested.</li>
+      <li>Find the relevant code and check how the repository handles similar cases.</li>
+      <li>Correct a rejected tool call before trying it again.</li>
+      <li>Keep track of discoveries when the harness shortened the conversation. Its summarizer skipped raw tool results.</li>
+      <li>Establish a baseline with a focused test and reproduce the bug before editing.</li>
+      <li>Rerun the reproducer and the same test after the edit to catch new failures.</li>
+      <li>Clean up scratch files and submit the patch while there was still time.</li>
+    </ol>
+
+    <p>I rewrote the prompt around that routine and had Grok solve training tasks to generate examples for LoRA fine-tuning. Gemma learned to describe a sensible debugging step and could still repeat the edit the tool had just rejected. Having Gemma rewrite the traces in its own style didn’t give me a reliable gain either. I tried both 31B and E4B. GPU quota limited how many tasks I could use to evaluate each change.</p>
+
+    <p>When I couldn’t get LoRA to help, I tried searchable logs, research sub-agents, and a plain instruction to write a short note every four tool calls. Across 14 tasks, Gemma never wrote the note. It solved the same four tasks as the baseline.</p>
+
+    <p>Around the medal cutoffs, a submission felt like a lottery ticket. The exact same submission could fluctuate between 0.12 and 0.22 public score. Luck mattered even with the agent held fixed. How vLLM batched requests within the time limit is one possible explanation.</p>
+
+    <p>The biggest reward went to exploiting the grader. The first-place won by exploiting the harness rather than improving the agent. I came away skeptical that LoRA alone offered an easy way to make the agent genuinely better at fixing bugs under this harness.</p>
+  </article>
+</main>
+<footer class="wrap"><p>&copy; 2026 Jaysen Ma</p></footer>
+</body>
+</html>
