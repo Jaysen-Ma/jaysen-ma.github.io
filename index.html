@@ -13,6 +13,7 @@
     <p class="subtitle">Oxford MPhys and former quantitative researcher.</p>
     <nav>
       <a href="#about">About</a>
+      <a href="#interests">Interests</a>
       <a href="#research">Research Projects</a>
       <a href="#competitions">Competitions</a>
       <a href="#skills">Skills</a>
@@ -25,7 +26,17 @@
 <section id="about">
   <h2>About</h2>
   <p>I graduated from the University of Oxford in 2023 with a four-year integrated Master of Physics (MPhys), then worked in quantitative research, building and deploying machine-learning trading algorithms.</p>
-  <p>My research explores how the structure of known physics equations can guide symbolic regression and how maths-only post-training changes language models’ reasoning and moral judgements. Feedback and comments are welcome.</p>
+</section>
+
+<section id="interests">
+  <h2>Interests</h2>
+  <dl class="skills">
+    <dt>Physics and gravitation</dt><dd>AI for physics, numerical relativity, warp drives and wormholes, quantum energy inequalities</dd>
+    <dt>AI models and agents</dt><dd>Deep learning, foundation models, large language models (LLMs), multi-agent systems, mechanistic interpretability</dd>
+    <dt>Learning and search</dt><dd>Symbolic regression, reinforcement learning, evolutionary algorithms, weight-space programming</dd>
+    <dt>Engineering</dt><dd>Spacecraft systems engineering, propulsion systems, 3D printing</dd>
+    <dt>Personal interests</dt><dd>Ballroom dancing, Krav Maga, singing, recreational flying, cats</dd>
+  </dl>
 </section>
 
 <section id="research">
@@ -34,7 +45,7 @@
   <article class="project">
     <h3>Branch-Dependent Priors for Symbolic Regression in Physics</h3>
     <p class="links"><a href="https://github.com/Jaysen-Ma/physics-priors">Repository</a> · <a href="https://github.com/Jaysen-Ma/physics-priors/blob/main/writeup/main.pdf">Paper</a> · <a href="https://jaysen-ma.github.io/physics-priors/data/catalog/index.html">Formula catalogue</a></p>
-    <p>Curated a catalogue of over 1,000 physics expressions from the Feynman lectures, named physical laws, and specialist collections in inflation, modified gravity, astrophysics and continuum mechanics. Built tools to trace each formula to its source, analyse its expression tree and compare operator use across branches. Fine-tuning a Katz prior with branch information gave higher probability to the true equation forms. At the best shared setting, it assigned 2.63 times as much probability as the pooled prior in six-fold cross-validation and 1.50 times as much on a retrospective holdout of 182 laws, measured by geometric means.</p>
+    <p>I study whether knowing the branch of physics can help symbolic regression favour the right equation form. I built a public catalogue of over 1000 physics equations that links each formula to its source and records how its mathematical operators are arranged. Differences in operator use across branches of physics motivated a comparison between two priors trained on the same equations, one of which gives greater weight to formulas from the relevant branch. I tested them using six-fold cross-validation and a separate holdout that excludes training formulas judged to depend on the target laws. At the best shared setting, the branch-dependent prior assigned <strong>2.63 times</strong> as much probability to the correct equation forms in cross-validation and <strong>1.50 times</strong> as much in the retrospective holdout, measured as a geometric mean across equations.</p>
   </article>
 
   <article class="project">
