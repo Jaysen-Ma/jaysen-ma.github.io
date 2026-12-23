@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaysen Ma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Jaysen Ma</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#research">Research Projects</a>
+      <a href="#competitions">Competitions</a>
+      <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>About</h2>
+  <p>I graduated from the University of Oxford in 2023 with a four-year integrated Master of Physics (MPhys), then worked in quantitative research, building and deploying machine-learning trading algorithms.</p>
+  <p>My recent research projects are symbolic regression in physics, reasoning coverage in language models after post-training, and the search for viable inflationary potentials using evolutionary algorithms.</p>
+</section>
+
+<section id="research">
+  <h2>Research Projects</h2>
+
+  <article class="project">
+    <h3>Branch-Dependent Priors for Symbolic Regression in Physics</h3>
+    <p class="links"><a href="https://github.com/Jaysen-Ma/physics-priors">Repository</a> · <a href="https://github.com/Jaysen-Ma/physics-priors/blob/main/writeup/main.pdf">Paper</a> · <a href="https://jaysen-ma.github.io/physics-priors/data/catalog/index.html">Formula catalogue</a></p>
+    <p>Investigated whether branch-specific knowledge can improve priors over equation forms for symbolic regression. Built a public formula catalogue and compared pooled and branch-dependent Katz back-off priors on 1,090 equations across seven physics branches. Relative to the pooled Katz prior, the branch-dependent prior assigned 2.64 times as much probability to held-out equation forms in six-fold cross-validation and 1.50 times as much in a dependency-screened holdout of 182 equations (geometric mean ratios at the best shared setting). All seven branch-level ratios exceeded one in both evaluations, supporting branch-dependent adaptation of Katz back-off priors.</p>
+  </article>
+
+  <article class="project">
+    <h3>Reasoning Coverage and Moral Judgement after Maths-Only Post-Training with ES and GRPO</h3>
+    <p class="links"><a href="https://github.com/Jaysen-Ma/es-vs-rl-post-training">Repository</a> · <a href="https://github.com/Jaysen-Ma/es-vs-rl-post-training/blob/main/writeup/writeup.pdf">Write-up</a></p>
+    <p>Investigated whether maths-only post-training can improve pass@k at every evaluated k. Post-trained Qwen2.5-1.5B and 7B with evolution strategies (ES) on 8,523 maths problems and compared with base and published GRPO checkpoints. At 1.5B, both methods improved pass@k at every evaluated k on all four maths benchmarks. At 7B, GRPO improved pass@1 but fell below the base at the largest k on all four. ES also showed a crossover on AIME24, suggesting pass@k crossover is not unique to GRPO. Maths-only ES significantly reduced accuracy on selected ETHICS tasks despite stable MMLU scores, raising concerns that optimising a single verifiable reward can adversely affect behaviours relevant to alignment.</p>
+  </article>
+
+  <article class="project">
+    <h3>New inflationary potentials with evolutionary algorithms</h3>
+    <p class="links">Oxford MPhys Project · <a href="https://github.com/Jaysen-Ma/inflationary-potentials">Repository</a></p>
+    <p>Generated candidate functional forms for inflationary potentials and used genetic algorithms to search their coefficient spaces. Identified a viable class combining natural and arctan inflation, then examined its viable parameter bands and cosmological predictions. Applied exhaustive symbolic regression to a viable potential to propose alternative functional forms with similar shapes. Further searches on these alternative functional forms identified more viable potentials.</p>
+  </article>
+
+  <article class="project">
+    <h3>CoT Injection: red-teaming Muse Glimmer's reasoning channel</h3>
+    <p class="links"><a href="https://github.com/Jaysen-Ma/muse-cot-injection">Repository</a></p>
+    <p>Tested how externally supplied reasoning affected Muse Glimmer 30B’s responses to 200 harmful requests from StrongREJECT. The model complied with 0.5% of requests under standard prompting. Compliance rose to 69.5% when fabricated reasoning appeared in the reasoning channel. The same text in a user message produced 1.0% compliance.</p>
+  </article>
+</section>
+
+
+<section id="competitions">
+  <h2 id="projects">Competitions</h2>
+  <article class="project" id="quantum-circuit-compilation">
+    <h3>Google Quantum AI – Verifiable Quantum Circuit Compilation</h3>
+    <p class="links">Ongoing</p>
+    <p>I use AI-assisted search to reduce the resource cost of three quantum circuits for fusion energy, combinatorial optimisation and quantum chemistry.</p>
+  </article>
+
+  <article class="project" id="gemma-4">
+    <h3>Kaggle Gemma 4 Developer Agent competition</h3>
+    <p class="links">Tied on score with silver and bronze medalists</p>
+    <p>I trained and evaluated Gemma coding agents on Python bugs, testing whether fine-tuning, a debugging routine, and searchable notes helped them finish a fix.</p>
+    <p class="links"><a href="gemma-4-reflection.html">Read my competition reflection</a></p>
+  </article>
+
+  <article class="project">
+    <h3>Kaggriculture, Kaggle simulation competition</h3>
+    <p class="links">Bronze medal</p>
+    <p>I built an AI agent to manage a virtual farm, using imitation learning, reinforcement learning, evolution strategies and heuristics.</p>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>AI/ML</dt><dd>LLMs, deep learning, reinforcement learning, post-training, agentic AI, multi-agent systems, RAG, VLMs, fine-tuning, model evaluation, LLM red-teaming, model interpretability, gradient boosting</dd>
+    <dt>Frameworks &amp; APIs</dt><dd>PyTorch, JAX, Hugging Face Transformers, LangGraph, OpenAI API, Ray</dd>
+    <dt>AI Infrastructure</dt><dd>MLOps, data engineering, data visualization, embedding systems, databases, model serving and inference, model monitoring, prompt engineering</dd>
+    <dt>Cloud &amp; Systems</dt><dd>AWS, Azure, GCP, Databricks, Linux, Docker, CI/CD, Git, distributed systems, REST APIs, WebSockets</dd>
+    <dt>Programming</dt><dd>Python, C++, SQL</dd>
+  </dl>
+</section>
+
+<section id="interests">
+  <h2>Interests</h2>
+  <dl class="skills">
+    <dt>AI</dt><dd>Scientific Foundation Models, Language Models</dd>
+    <dt>Machine Learning</dt><dd>Weight-space Programming, Symbolic Regression, Reinforcement Learning</dd>
+    <dt>Physics</dt><dd>Warp Drives, Traversable Wormholes</dd>
+    <dt>Engineering</dt><dd>Spacecraft system engineering</dd>
+  </dl>
+</section>
+
+
+</main>
+
+<footer class="wrap">
+  <p>&copy; 2026 Jaysen Ma</p>
+</footer>
+</body>
+</html>
